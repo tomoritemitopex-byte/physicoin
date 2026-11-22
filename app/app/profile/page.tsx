@@ -129,7 +129,7 @@ export default function ProfilePage(){
   if(!profile) return (
     <div className="mx-auto max-w-[720px] px-4 py-8 sm:px-6">
       <p className="font-mono text-xs uppercase tracking-[0.12em] text-slate-500">Profile · 30s setup</p>
-      <h1 className="mt-1 text-2xl font-bold tracking-tight text-white">Pick a handle</h1>
+      <h1 className="mt-2 font-display text-3xl leading-none text-white sm:text-4xl">PICK A HANDLE</h1>
       <p className="mt-1 text-sm leading-5 text-slate-400">Your handle is how coursemates trust your gist — like alex_02, not “John Doe”. One handle per browser.</p>
 
       <form onSubmit={create} className="mt-6 rounded-[20px] border border-white/[0.07] bg-white/[0.04] p-6 backdrop-blur">
@@ -149,7 +149,7 @@ export default function ProfilePage(){
           <div className="flex items-end"><p className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2 font-mono text-xs text-slate-500">Your votes weigh more as you verify correctly. $PHY grows with streak.</p></div>
         </div>
         {err && <p className="mt-3 rounded-xl border border-red-500/15 bg-red-500/10 px-3 py-2 text-sm text-red-300">{err}</p>}
-        <button disabled={busy} className="mt-5 w-full rounded-full bg-white py-3 text-sm font-semibold text-[#022c1e] hover:bg-slate-100 disabled:opacity-50 transition">{busy ? "Creating…" : "Create handle →"}</button>
+        <button disabled={busy} className="mt-5 w-full border-[3px] border-[#f4efe4] bg-[#c6f135] py-3 text-sm font-black text-[#0b0b0b] shadow-brutal-sm disabled:opacity-50 transition">{busy ? "Creating…" : "Create handle →"}</button>
         <p className="mt-3 text-center font-mono text-xs text-slate-500">Saved on this browser + server · password optional for other browsers</p>
       </form>
       {toast && <div className={`fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full border px-4 py-2 text-sm shadow-xl ${toastKind==="earn"?"bg-emerald-600 border-emerald-500 text-white":"bg-[#0c1222] border-white/10 text-white"}`}>{toast}</div>}
@@ -165,7 +165,7 @@ export default function ProfilePage(){
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.12em] text-slate-500">Profile · @{profile.nickname}</p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-white">{profile.full_name || profile.nickname}</h1>
+          <h1 className="mt-2 font-display text-3xl leading-none text-white sm:text-4xl">{profile.full_name || profile.nickname}</h1>
           <p className="mt-1 text-sm text-slate-400">{profile.programme} · {profile.level} · joined {profile.created_at ? new Date(profile.created_at).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}) : "recently"}</p>
         </div>
         <button onClick={logout} className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-slate-300 hover:bg-white/[0.07]">Sign out</button>

@@ -90,7 +90,7 @@ export default function TimetablePage(){
       <p className="font-mono text-xs uppercase tracking-[0.12em] text-slate-500">Timetable</p>
       <h1 className="mt-2 text-xl font-bold text-white">No pending events</h1>
       <p className="mt-1 text-sm text-slate-400">Post gist → 1-tap quiz starts the loop. {offline? "· offline · showing last ticks when back":""}</p>
-      <a href="/app/roadmap" className="mt-6 inline-flex rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#022c1e]">Open Road →</a>
+      <a href="/app/roadmap" className="mt-6 inline-flex border-[3px] border-[#f4efe4] bg-[#c6f135] px-6 py-3 text-sm font-black text-[#0b0b0b] shadow-brutal-sm">Open Road →</a>
     </div>
   );
 
@@ -101,7 +101,7 @@ export default function TimetablePage(){
       <p className="text-center font-mono text-[11px] uppercase tracking-[0.14em] text-white/50">Pending · one screen · no jargon</p>
       {offline && <p className="mt-2 text-center rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1 font-mono text-[11px] font-bold text-amber-200">Offline — showing last green ticks</p>}
       {/* ONE SCREEN: venue change large type */}
-      <div className="mt-6 overflow-hidden rounded-[24px] border border-white/10 bg-[#0d1b2e]/90 p-6 backdrop-blur shadow-[0_16px_48px_rgba(0,0,0,0.35)]">
+      <div className="mt-6 overflow-hidden border-[3px] border-[#f4efe4] bg-ink p-6 shadow-brutal">
         <p className="text-[30px] font-black leading-[0.9] tracking-tight text-white" style={{wordBreak:"break-word"}}><span aria-hidden>📍 </span>{venueChange}</p>
         <p className="mt-2 text-[14px] font-semibold text-white/70">{ev.title}</p>
         <p className="mt-1 font-mono text-xs text-white/40">{String(ev.event_date).slice(0,10)} · {String(ev.event_time).slice(0,5)} · {ev.severity?String(ev.severity).toUpperCase():"ADVISORY"}</p>
@@ -123,15 +123,15 @@ export default function TimetablePage(){
 
         {/* two big buttons Yes/No — 44px min */}
         <div className="mt-7 flex gap-3">
-          <button onClick={()=>vote("YES")} disabled={verifying} className="flex h-[56px] min-h-[44px] flex-1 items-center justify-center rounded-full bg-[#b9f66a] text-[16px] font-black text-[#07111f] shadow-lg hover:scale-[1.01] active:scale-[0.98] disabled:opacity-50 transition">{verifying?"…":"✓ Yes"}</button>
-          <button onClick={()=>vote("NO")} disabled={verifying} className="flex h-[56px] min-h-[44px] flex-1 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[16px] font-bold text-white hover:bg-white hover:text-[#07111f] active:scale-[0.98] disabled:opacity-50 transition">{verifying?"…":"✕ No"}</button>
+          <button onClick={()=>vote("YES")} disabled={verifying} className="flex h-[56px] min-h-[44px] flex-1 items-center justify-center border-[3px] border-[#f4efe4] bg-[#c6f135] text-[16px] font-black text-[#0b0b0b] shadow-brutal-sm hover:translate-x-[-1px] hover:translate-y-[-1px] active:translate-x-[1px] active:translate-y-[1px] disabled:opacity-50 transition">{verifying?"…":"✓ Yes"}</button>
+          <button onClick={()=>vote("NO")} disabled={verifying} className="flex h-[56px] min-h-[44px] flex-1 items-center justify-center border-[3px] border-[#f4efe4] bg-transparent text-[16px] font-bold text-white hover:bg-[#f4efe4] hover:text-[#0b0b0b] active:translate-x-[1px] active:translate-y-[1px] disabled:opacity-50 transition">{verifying?"…":"✕ No"}</button>
         </div>
         {msg && <p className="mt-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-center text-sm font-medium text-white">{msg}</p>}
         <p className="mt-3 text-center font-mono text-[11px] text-white/30">tap ✓ / ✕ · one bar · no table</p>
       </div>
       <div className="mt-4 flex justify-center gap-2">
-        <a href="/app/roadmap?view=list&filter=all" className="rounded-full border border-white/10 bg-white/5 px-4 py-2 font-mono text-xs text-white/70 hover:bg-white hover:text-black">All slots →</a>
-        <a href="/app/mining" className="rounded-full bg-white px-4 py-2 font-mono text-xs font-bold text-[#07111f]">Check in to earn PHY →</a>
+        <a href="/app/roadmap?view=list&filter=all" className="border-2 border-[#f4efe4] bg-transparent px-4 py-2 font-mono text-xs font-bold text-white/80 hover:bg-[#f4efe4] hover:text-[#0b0b0b]">All slots →</a>
+        <a href="/app/mining" className="border-2 border-[#f4efe4] bg-[#c6f135] px-4 py-2 font-mono text-xs font-bold text-[#0b0b0b]">Check in to earn PHY →</a>
       </div>
     </div>
   );

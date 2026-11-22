@@ -260,6 +260,13 @@ input:focus, textarea:focus, select:focus {
 .text-brick { color: var(--physi-coral) !important; }
 .bg-paper { background: var(--physi-bg) !important; }
 
+/* Flatten legacy rounded cards into the brutalist grid */
+.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl,
+.rounded-\[20px\], .rounded-\[24px\], .rounded-\[28px\] { border-radius: 2px !important; }
+.bg-white\/\[0\.03\], .bg-white\/\[0\.04\] { border: 3px solid var(--physi-line) !important; }
+.bg-\[\#0b1020\], .bg-\[\#0c1222\] { border: 2px solid var(--physi-line) !important; }
+
+
 @layer utilities { .text-balance { text-wrap: balance; } }
 .undefined { display: none; }
 

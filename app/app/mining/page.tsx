@@ -77,17 +77,17 @@ export default function MiningPage(){
   if(!profile) return (
     <div className="mx-auto max-w-[720px] px-4 py-10 text-center">
       <p className="font-mono text-xs uppercase tracking-[0.12em] text-slate-500">Daily $PHY · streak</p>
-      <h1 className="mt-2 text-2xl font-bold text-white">You need a handle first</h1>
+      <h1 className="mt-2 font-display text-3xl leading-none text-white">YOU NEED A HANDLE FIRST</h1>
       <p className="mt-2 text-sm text-slate-400">Create a handle to start your daily $PHY streak.</p>
-      <a href="/app/profile" className="mt-6 inline-flex rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#022c1e]">Create handle →</a>
+      <a href="/app/profile" className="mt-6 inline-flex border-[3px] border-[#f4efe4] bg-[#c6f135] px-6 py-3 text-sm font-black text-[#0b0b0b] shadow-brutal-sm">Create handle →</a>
     </div>
   );
 
   return (
     <div className="mx-auto max-w-[720px] px-4 py-8 sm:px-6 space-y-5">
       <div>
-        <p className="font-mono text-xs uppercase tracking-[0.12em] text-slate-500">Wallet · $PHY · daily streak</p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-white">Hey, @{profile.nickname}</h1>
+        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#c6f135]">Wallet · $PHY · daily streak</p>
+        <h1 className="mt-2 font-display text-3xl leading-none text-white sm:text-4xl">HEY, @{profile.nickname}</h1>
         <p className="mt-1 text-sm text-slate-400">One tap per 24h → earn $PHY. Keep streak → your votes weigh more.</p>
       </div>
 
@@ -117,7 +117,7 @@ export default function MiningPage(){
         ) : (
           <div className="rounded-2xl border border-emerald-500/15 bg-emerald-500/[0.06] p-5 text-center sm:text-left sm:flex sm:items-center sm:justify-between">
             <div><p className="flex items-center gap-1.5 text-sm font-semibold text-white"><Coins className="h-4 w-4 text-emerald-400"/>Ready to earn $PHY</p><p className="mt-1 text-sm text-emerald-200/70">One tap → +{preview} $PHY · streak {streak}</p></div>
-            <button onClick={checkIn} disabled={busy} className="mt-3 inline-flex rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#022c1e] hover:bg-slate-100 disabled:opacity-50 sm:mt-0">{busy ? "Checking…" : `Check in +${preview} $PHY →`}</button>
+            <button onClick={checkIn} disabled={busy} className="mt-3 inline-flex border-[3px] border-[#f4efe4] bg-[#c6f135] px-6 py-3 text-sm font-black text-[#0b0b0b] shadow-brutal-sm disabled:opacity-50 sm:mt-0">{busy ? "Checking…" : `Check in +${preview} $PHY →`}</button>
           </div>
         )}
         {err && <p className="mt-3 rounded-xl border border-red-500/15 bg-red-500/10 px-3 py-2 text-sm text-red-300">{err}</p>}
