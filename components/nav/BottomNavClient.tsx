@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const BOTTOM_TABS = [
-  { href: "/app/roadmap", label: "Road", short: "⬢" },
-  { href: "/app/timetable", label: "Feed", short: "≡" },
+  { href: "/app/roadmap", label: "Road", icon: "M4 19c3-3 2-7 4-9s5 0 6-3M4 19h16" },
+  { href: "/app/timetable", label: "Feed", icon: "M3 5h18M3 12h18M3 19h12" },
+  { href: "/app/mining", label: "Mine", icon: "M3 20l7-7M14 4l6 6M4 4l16 16" },
+  { href: "/app/profile", label: "Profile", icon: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0" },
 ];
 
 export default function BottomNavClient() {
@@ -43,39 +45,35 @@ export default function BottomNavClient() {
     };
   }, []);
 
-  const isRoadmap = pathname?.startsWith("/app/roadmap");
+  const active = (href: string) => pathname === href || pathname?.startsWith(href + "/");
 
   return (
-    <nav className="fixed bottom-0 inset-x-0 z-40 border-t border-sky/20 bg-white/92 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-[480px] items-center gap-2 px-3 py-3">
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t-[3px] border-[var(--physi-text)] bg-[var(--physi-bg)] md:hidden">
+      <div className="mx-auto flex max-w-[560px] items-stretch justify-between px-1.5 py-1.5">
         {BOTTOM_TABS.map((t) => {
-          const active = pathname === t.href || pathname?.startsWith(t.href + "/");
-          const isRoad = t.href === "/app/roadmap";
+          const isMine = t.href === "/app/mining";
           return (
-            <a key={t.href} href={t.href}
-              className={`relative flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition ${
-                active
-                  ? "bg-sky text-white shadow-md"
-                  : "border border-sky/25 bg-white text-ink hover:bg-sky/10"
+            <a
+              key={t.href}
+              href={t.href}
+              className={`relative flex flex-1 flex-col items-center gap-0.5 border-2 px-1 py-1.5 font-mono text-[9px] font-bold uppercase tracking-[0.06em] ${
+                active(t.href)
+                  ? "border-[var(--physi-text)] bg-[var(--physi-lime)] text-[#0b0b0b]"
+                  : "border-transparent text-[var(--physi-muted)]"
               }`}
             >
-              <span className={`flex h-6 w-6 items-center justify-center rounded-full text-xs ${
-                active ? "bg-white/20 text-white" : "bg-sky/15 text-sky"
-              }`}>{t.short}</span>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" aria-hidden="true">
+                <path d={t.icon} />
+              </svg>
               {t.label}
-              {isRoad && mineDot && (
-                <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-gold ring-2 ring-white animate-pulse" />
+              {isMine && mineDot && (
+                <span className="absolute right-1.5 top-1 h-2 w-2 bg-[var(--physi-coral)]" />
               )}
             </a>
           );
         })}
       </div>
-      {isRoadmap && (
-        <p className="pb-2 text-center font-mono text-[11px] text-ink/60">
-          Map · List inside — tap nodes to verify
-        </p>
-      )}
-      <div className="h-[env(safe-area-inset-bottom)] bg-white" />
+      <div className="h-[env(safe-area-inset-bottom)]" />
     </nav>
   );
 }

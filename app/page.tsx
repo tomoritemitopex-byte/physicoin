@@ -10,10 +10,15 @@ async function LiveStats() {
   const events = stats.metrics?.events ?? timetable.events.length;
   const verified = stats.metrics?.events_by_status?.verified ?? 0;
   return (
-    <div className="flex flex-wrap gap-2 font-mono text-xs text-slate-400">
-      <span className="badge badge-info"><Radio className="h-3 w-3" /> live feed</span>
-      <span className="badge badge-success"><Check className="h-3 w-3" /> {verified} verified</span>
-      <span className="badge">{events} active events</span>
+    <div className="flex flex-wrap gap-2">
+      <span className="brutal-tag brutal-tag--lime">
+        <Radio className="h-3 w-3" /> live feed
+      </span>
+      <span className="brutal-tag">
+        <Check className="h-3 w-3" /> {verified} verified
+      </span>
+      <span className="brutal-tag">{events} active slips</span>
+      <span className="brutal-tag brutal-tag--coral">advisory</span>
     </div>
   );
 }
@@ -26,35 +31,173 @@ const steps = [
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-[var(--physi-bg)] text-[var(--physi-text)] landing-glow">
-      <header className="border-b landing-rule">
-        <div className="mx-auto flex max-w-[1180px] items-center justify-between px-5 py-4 sm:px-8">
-          <a href="/" className="flex items-center gap-3" aria-label="PhysiCoin home">
-            <span className="grid h-9 w-9 place-items-center rounded-lg bg-[var(--physi-cyan)] font-black tracking-tight text-[#07111f]">P</span>
-            <span className="font-mono text-sm font-bold tracking-[.18em]">PhysiCoin</span>
-            <span className="hidden border-l pl-3 font-mono text-[10px] uppercase tracking-[.12em] text-slate-500 sm:inline">campus signal layer</span>
+    <div className="min-h-screen bg-[var(--physi-bg)] text-[var(--physi-text)]">
+      {/* top bar */}
+      <header className="border-b-[3px] border-[var(--physi-text)]">
+        <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <a href="/" className="flex items-center gap-3" aria-label="PHYSI home">
+            <span className="grid h-10 w-10 place-items-center border-[3px] border-[var(--physi-text)] bg-[var(--physi-lime)] font-display text-lg text-[#0b0b0b] shadow-brutal-sm">
+              P
+            </span>
+            <span className="font-display text-lg tracking-tight">PHYSI</span>
+            <span className="hidden border-l-2 border-[var(--physi-line)] pl-3 font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--physi-muted)] sm:inline">
+              campus signal layer
+            </span>
           </a>
-          <a href="/app/roadmap" className="inline-flex items-center gap-2 rounded-lg border border-[var(--physi-line)] px-3 py-2 font-mono text-xs text-slate-300 hover:border-[var(--physi-cyan)] hover:text-[var(--physi-cyan)]">Open live road <ArrowUpRight className="h-3.5 w-3.5" /></a>
+          <nav className="hidden items-center gap-5 font-mono text-[11px] font-bold uppercase tracking-[0.12em] md:flex">
+            <a href="/app/roadmap" className="hover:text-[var(--physi-lime)]">Road</a>
+            <a href="/app/timetable" className="hover:text-[var(--physi-lime)]">Feed</a>
+            <a href="/app/mining" className="hover:text-[var(--physi-lime)]">Mine</a>
+            <a href="/app/profile" className="hover:text-[var(--physi-lime)]">Profile</a>
+          </nav>
+          <a href="/app/roadmap" className="brutal-btn brutal-btn--ink text-[11px]">
+            Open the road →
+          </a>
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1180px] px-5 sm:px-8">
-        <section className="grid gap-12 py-14 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:py-24">
+      {/* marquee */}
+      <div className="brutal-marquee" aria-hidden="true">
+        <div className="brutal-marquee__track">
+          {[0, 1].map((k) => (
+            <span key={k} className="inline-flex items-center gap-10">
+              <span>● LIVE CAMPUS SIGNAL</span>
+              <span>● VERIFY WHAT YOU SEE</span>
+              <span>● TRUST IS VISIBLE</span>
+              <span>● ADVISORY — NOT OFFICIAL UNIVERSITY COMMUNICATION</span>
+              <span>● BUILT BY STUDENTS</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <main className="mx-auto max-w-[1180px] px-4 sm:px-6">
+        {/* hero */}
+        <section className="grid gap-10 py-12 lg:grid-cols-[1.06fr_.94fr] lg:items-center lg:py-16">
           <div>
             <LiveStats />
-            <p className="landing-kicker mt-10">Student-powered. Advisory by design.</p>
-            <h1 className="landing-display mt-4 max-w-[650px] text-5xl font-bold leading-[.95] sm:text-7xl">Know the move<br /><span className="text-[var(--physi-cyan)]">before you move.</span></h1>
-            <p className="mt-7 max-w-[560px] text-base leading-7 text-slate-400 sm:text-lg">PhysiCoin turns the small campus updates that usually get lost in group chats into a visible, verifiable live feed.</p>
-            <div className="mt-8 flex flex-wrap items-center gap-4"><a href="/app/roadmap" className="primary-cta px-5 py-3.5 text-sm">View the live timetable <ArrowUpRight className="h-4 w-4" /></a><span className="flex items-center gap-2 font-mono text-xs text-slate-500"><Clock3 className="h-3.5 w-3.5" /> updated continuously</span></div>
-            <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-slate-500"><span className="flex items-center gap-2"><ShieldCheck className="h-3.5 w-3.5 text-[var(--physi-lime)]" /> visible trust</span><span className="flex items-center gap-2"><Users className="h-3.5 w-3.5 text-[var(--physi-cyan)]" /> built by students</span><span>not official university communication</span></div>
+            <p className="kicker mt-8 text-[var(--physi-coral)]">student-powered · advisory by design</p>
+            <h1 className="mt-4 text-[15vw] leading-[0.86] tracking-[-0.05em] sm:text-[82px] lg:text-[90px]">
+              KNOW THE
+              <br />
+              MOVE
+              <br />
+              <span className="inline-block border-[3px] border-[var(--physi-text)] bg-[var(--physi-lime)] px-2 text-[#0b0b0b] shadow-brutal">
+                BEFORE
+              </span>
+              <br />
+              YOU MOVE.
+            </h1>
+            <p className="mt-6 max-w-[540px] text-[15px] leading-7 text-[var(--physi-muted)] sm:text-base">
+              PHYSI turns the small campus updates that usually get lost in group chats into a visible,
+              verifiable live feed. Post it, let coursemates confirm it, and move with confidence.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a href="/app/roadmap" className="brutal-btn">
+                Enter the live road <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a href="/app/profile" className="brutal-btn brutal-btn--paper">
+                Create a handle
+              </a>
+              <span className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--physi-muted)]">
+                <Clock3 className="h-3.5 w-3.5" /> updated continuously
+              </span>
+            </div>
+            <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              <div className="border-[3px] border-[var(--physi-text)] bg-[var(--physi-lime)] px-4 py-3 text-[#0b0b0b]">
+                <p className="kicker opacity-60">signal</p>
+                <p className="font-display mt-1 text-2xl">LIVE</p>
+              </div>
+              <div className="border-[3px] border-[var(--physi-text)] bg-[var(--physi-panel)] px-4 py-3">
+                <p className="kicker text-[var(--physi-muted)]">verified</p>
+                <p className="font-display mt-1 text-2xl">VISIBLE</p>
+              </div>
+              <div className="border-[3px] border-[var(--physi-text)] bg-[var(--physi-coral)] px-4 py-3 text-[#0b0b0b]">
+                <p className="kicker opacity-60">official?</p>
+                <p className="font-display mt-1 text-2xl">NEVER</p>
+              </div>
+            </div>
           </div>
-          <div><SignalRadar /><p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[.12em] text-slate-500">green means go</p></div>
+
+          <div>
+            <SignalRadar />
+            <p className="mt-3 text-center font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--physi-muted)]">
+              green means go · confidence is a live property
+            </p>
+          </div>
         </section>
 
-        <section className="border-y landing-rule py-10"><div className="flex flex-wrap items-end justify-between gap-4"><div><p className="landing-kicker">The protocol</p><h2 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">From rumour to signal.</h2></div><p className="max-w-sm text-sm leading-6 text-slate-400">No pretending the feed is official. No hiding uncertainty. PhysiCoin makes the strength of every update legible.</p></div><div className="mt-8 grid gap-3 md:grid-cols-3">{steps.map(([number, title, copy]) => <article key={number} className="landing-panel p-5"><span className="font-mono text-xs text-[var(--physi-cyan)]">/{number}</span><h3 className="mt-8 text-lg font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-400">{copy}</p></article>)}</div></section>
+        {/* protocol */}
+        <section className="border-t-[3px] border-[var(--physi-text)] py-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="kicker text-[var(--physi-coral)]">the protocol</p>
+              <h2 className="mt-2 text-3xl sm:text-4xl">FROM RUMOUR TO SIGNAL.</h2>
+            </div>
+            <p className="max-w-sm text-sm leading-6 text-[var(--physi-muted)]">
+              No pretending the feed is official. No hiding uncertainty. PHYSI makes the strength of every
+              update legible.
+            </p>
+          </div>
+          <div className="mt-7 grid gap-4 md:grid-cols-3">
+            {steps.map(([number, title, copy], i) => (
+              <article key={number} className={`brutal-card p-5 ${i === 0 ? 'brutal-card--lime text-[#0b0b0b]' : ''}`}>
+                <span className="font-mono text-xs font-bold opacity-60">/{number}</span>
+                <h3 className="mt-8 text-xl">{title}</h3>
+                <p className={`mt-2 text-sm leading-6 ${i === 0 ? 'text-[#0b0b0b]/70' : 'text-[var(--physi-muted)]'}`}>{copy}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
-        <section className="grid gap-8 py-14 sm:grid-cols-[1fr_auto] sm:items-end"><div><p className="landing-kicker">For the whole campus</p><h2 className="mt-3 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">One calm place for the updates that matter right now.</h2></div><a href="/app/profile" className="font-mono text-sm text-[var(--physi-cyan)] hover:underline">Set up your profile →</a></section>
-        <footer className="flex flex-wrap items-center justify-between gap-4 border-t landing-rule py-7 font-mono text-xs text-slate-500"><span>PhysiCoin / campus signal layer</span><span>$PHY has no cash value · <a href="/terms" className="text-slate-300 underline">terms</a></span></footer>
+        {/* doors */}
+        <section className="grid gap-4 border-t-[3px] border-[var(--physi-text)] py-10 lg:grid-cols-[1.1fr_.9fr]">
+          <div className="brutal-card p-5">
+            <p className="kicker text-[var(--physi-coral)]">for the whole campus</p>
+            <h2 className="mt-2 text-2xl sm:text-3xl">ONE CALM PLACE FOR WHAT MATTERS RIGHT NOW.</h2>
+            <p className="mt-3 max-w-[520px] text-sm leading-6 text-[var(--physi-muted)]">
+              The feed is the timetable. The road is the map. The mine is the engine. Same product, three doors.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <span className="brutal-tag">visible trust</span>
+              <span className="brutal-tag">built by students</span>
+              <span className="brutal-tag brutal-tag--coral">not official</span>
+            </div>
+          </div>
+          <div className="grid gap-3">
+            <a href="/app/roadmap" className="brutal-card brutal-card--lime flex items-center justify-between p-5 text-[#0b0b0b]">
+              <div>
+                <p className="kicker opacity-60">door one</p>
+                <h3 className="mt-1 text-2xl">THE ROAD</h3>
+              </div>
+              <span className="font-display text-4xl">→</span>
+            </a>
+            <a href="/app/timetable" className="brutal-card flex items-center justify-between p-5">
+              <div>
+                <p className="kicker text-[var(--physi-muted)]">door two</p>
+                <h3 className="mt-1 text-2xl">THE FEED</h3>
+              </div>
+              <span className="font-display text-4xl text-[var(--physi-lime)]">→</span>
+            </a>
+            <a href="/app/mining" className="brutal-card brutal-card--ink flex items-center justify-between p-5">
+              <div>
+                <p className="kicker text-[var(--physi-lime)]">door three</p>
+                <h3 className="mt-1 text-2xl">THE MINE</h3>
+              </div>
+              <span className="font-display text-4xl text-[var(--physi-lime)]">→</span>
+            </a>
+          </div>
+        </section>
+
+        <footer className="flex flex-wrap items-center justify-between gap-3 border-t-[3px] border-[var(--physi-text)] py-7 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--physi-muted)]">
+          <span className="flex items-center gap-2">
+            <Users className="h-3.5 w-3.5" /> PHYSI / campus signal layer
+          </span>
+          <span className="flex items-center gap-2">
+            <ShieldCheck className="h-3.5 w-3.5 text-[var(--physi-lime)]" /> points have no cash value ·{' '}
+            <a href="/terms" className="underline">terms</a>
+          </span>
+        </footer>
       </main>
     </div>
   );

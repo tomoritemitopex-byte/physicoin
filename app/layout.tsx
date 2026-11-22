@@ -1,38 +1,34 @@
 import type { Metadata } from 'next';
-import { Inter, Instrument_Serif, Fredoka } from 'next/font/google';
+import { Archivo_Black, Space_Grotesk, Space_Mono } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({
+const display = Archivo_Black({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: '400',
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-display',
 });
-
-const instrumentSerif = Instrument_Serif({
+const ui = Space_Grotesk({
   subsets: ['latin'],
-  weight: ['400'],
   display: 'swap',
-  variable: '--font-instrument-serif',
+  variable: '--font-ui',
 });
-
-// Inverted-audit P1 (K-D3): --font-fredoka was referenced (EarthPulse,
-// VoiceGossipFab) but never loaded — fell back to system-ui silently.
-const fredoka = Fredoka({
+const mono = Space_Mono({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '700'],
   display: 'swap',
-  variable: '--font-fredoka',
+  variable: '--font-mono',
 });
 
 export const metadata: Metadata = {
-  title: 'PhysiCoin — Live Timetable, Built by Students',
+  metadataBase: new URL('https://physicoin.vercel.app'),
+  title: 'PHYSI — Live Timetable, Built by Students',
   description: 'Student-powered real-time timetable. Share what you hear, confirm what you see. Advisory, not official.',
-  keywords: 'timetable, student, events, live, verify, campus',
+  keywords: 'timetable, student, events, live, verify, campus, medical',
   openGraph: {
-    title: 'PhysiCoin — Live Timetable',
+    title: 'PHYSI — Live Timetable',
     description: 'Student-powered real-time timetable. Share what you hear, confirm what you see.',
-    images: [{ url: '/icon-512.png', width: 512, height: 512, alt: 'PhysiCoin' }],
+    images: [{ url: '/icon-512.png', width: 512, height: 512, alt: 'PHYSI' }],
   },
 };
 
@@ -41,15 +37,14 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 1,
   userScalable: false,
-  // BEDROCK void skin: browser chrome matches true-black runtime.
-  themeColor: '#000000',
+  themeColor: '#c6f135',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${instrumentSerif.variable} ${fredoka.variable}`}
+      className={`${display.variable} ${ui.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -57,30 +52,31 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
         <link rel="apple-touch-icon" href="/icon-512.png" sizes="512x512" />
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#000000" />
+        <meta name="theme-color" content="#c6f135" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-title" content="PhysiCoin" />
+        <meta name="apple-mobile-web-app-title" content="PHYSI" />
         <meta name="mobile-web-app-capable" content="yes" />
       </head>
       <body
-        className="min-h-screen bg-sky-3 text-ink font-inter antialiased"
+        className="min-h-screen bg-sky-3 text-ink antialiased"
         style={{
-          backgroundColor: 'var(--physi-paper)',
-          color: 'var(--physi-ink)',
-          fontFamily: 'var(--font-inter), system-ui, sans-serif',
+          backgroundColor: 'var(--physi-bg)',
+          color: 'var(--physi-text)',
+          fontFamily: 'var(--font-ui), system-ui, sans-serif',
         }}
       >
         <noscript>
           <div
             style={{
-              background: '#fee2e2',
-              color: '#991b1b',
+              background: '#ffd23f',
+              color: '#0b0b0b',
               padding: '12px',
               textAlign: 'center',
               fontFamily: 'monospace',
+              fontWeight: 700,
             }}
           >
-            PhysiCoin needs JavaScript to verify events. The timetable HTML still loads — enable JS for full
+            PHYSI needs JavaScript to verify events. The timetable HTML still loads — enable JS for full
             interactivity.
           </div>
         </noscript>
