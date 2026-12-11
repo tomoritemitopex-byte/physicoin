@@ -1,19 +1,27 @@
-# PHYSI v2 — Fresh Rebuild
+# PHYSI (legacy v2)
 
-Bespoke SRE.ai style. No code reused from v1.
+This is the old version of PHYSI. The live app is built on
+[physicoin-v3](https://github.com/tomoritemitopex-byte/physicoin-v3) — go there for the current code.
 
-- FRONT: `/` (RSC landing) — value before login
-- INSIDE: `/app/*` (timetable, verify, mining, roadmap, profile)
-- Stack: Next 14 · Tailwind · Neon serverless · handle auth
-- DB: `physi_*` isolated, build-time migrate `node scripts/migrate.mjs` primary; `ensureAllTables()` is a deprecated no-op
-- Architecture overview: neon postgres `physi_*` tables, serverless functions, in-process adapter dispatch (`lib/data.ts`), no `fetch()` to localhost
+PHYSI lets students post campus timetable changes (a hall moved, a lecturer is late) and have
+coursemates confirm them. Confirmed changes feed the timetable. This repo is kept for reference.
 
-## Quick start
+## Stack
+
+Next.js 14, Tailwind, Neon serverless Postgres. The database uses isolated `physi_*` tables and
+`scripts/migrate.mjs` applies the schema at build time.
+
+## Run it
+
+You need Node 22 and a Postgres `DATABASE_URL` (a free Neon database works).
+
 ```bash
-export NVM_DIR="$HOME/.nvm" && [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 nvm use 22
-cp .env.example .env.local  # add DATABASE_URL
+cp .env.example .env.local   # put your DATABASE_URL in here
 npm install
-npm run build
+npm run build                # applies migrations, then builds
 npm run dev
 ```
+
+`npm run dev` starts the app on localhost:3000. Without a `DATABASE_URL` the build still passes
+and the app runs with empty feeds.
