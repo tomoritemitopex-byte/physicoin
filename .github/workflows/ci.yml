@@ -25,5 +25,7 @@ jobs:
         run: npm ci
       - name: Type check
         run: npx tsc --noEmit
+      - name: Property-based tests (fast-check)
+        run: npm run test:props
       - name: Build without database access
         run: npm run build
